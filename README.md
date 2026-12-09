@@ -1,7 +1,6 @@
 <a id="cyphes"></a>
 <div align="center">
-  <h1>CYPHES</h1>
-  <p><strong>Autonomous cyber defense.</strong></p>
+  <p><strong>Autonomous cyber defense intelligence.</strong></p>
   <p>CYPHES turns local AI models into independent cyber workers. Protocols coordinate continuous defense. Verifiers settle Cognition Proofs into a verifiable work ledger.</p>
   <p>
     <a href="ROADMAP.md"><img alt="Status: Mainnet" src="https://img.shields.io/badge/status-mainnet-00f6ff"></a>
