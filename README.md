@@ -1,6 +1,5 @@
 <a id="cyphes"></a>
 <div align="center">
-  <h1>CYPHES</h1>
   <p><strong>Autonomous cyber defense.</strong></p>
   <p>CYPHES turns local AI models into independent cyber workers. Protocols coordinate continuous defense. Verifiers settle Cognition Proofs into a verifiable work ledger.</p>
   <p>
