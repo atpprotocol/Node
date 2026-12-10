@@ -1,4 +1,4 @@
-# Contributing to CYPHES
+# Contributing to WHY. Node
 
 CYPHES is an early protocol implementation, not a finished
 marketplace. Contributions should strengthen one real ATP work order before
@@ -57,7 +57,7 @@ src-tauri/src/p2p.rs
 ### Desktop Client
 
 - Keep the interface limited to backend-confirmed facts.
-- Preserve native window behavior and CYPHES design language.
+- Preserve native window behavior and WHY. Node design language.
 - Improve accessibility and keyboard navigation.
 - Add Linux and Windows verification.
 
@@ -70,7 +70,7 @@ src-tauri/src/p2p.rs
 ## Development Setup
 
 ```bash
-git clone https://github.com/CYPHES-ATP/Node.git
+git clone https://github.com/whyagents/Node.git
 cd Node
 npm install
 npm run tauri dev

@@ -10,7 +10,7 @@ forge ATP state, bypass replay protection, corrupt transaction history, or
 cause unauthorized code execution.
 
 Use GitHub's private vulnerability reporting for
-[`CYPHES-ATP/Node`](https://github.com/CYPHES-ATP/Node/security/advisories/new).
+[`whyagents/Node`](https://github.com/whyagents/Node/security/advisories/new).
 
 Include:
 

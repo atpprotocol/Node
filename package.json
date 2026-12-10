@@ -2,11 +2,11 @@
   "name": "cyphes-desktop",
   "private": true,
   "version": "0.17.10",
-  "description": "Native ATP node for verifiable repository audit work orders",
+  "description": "WHY. Node for independently verifiable AI work receipts",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/CYPHES-ATP/Node.git"
+    "url": "https://github.com/whyagents/Node.git"
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0",

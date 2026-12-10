@@ -4,17 +4,19 @@
 
 :root {
   color-scheme: dark;
-  --bg: #020303;
-  --layer: #071010;
-  --layer-2: #0d1111;
-  --ink: #f5fbfa;
-  --muted: rgba(245, 251, 250, 0.74);
-  --faint: rgba(245, 251, 250, 0.56);
-  --line: rgba(245, 251, 250, 0.14);
-  --line-strong: rgba(0, 246, 255, 0.34);
-  --cyan: #00f6ff;
-  --cyan-soft: #63fff5;
-  --green: #c7ff47;
+  --bg: #101011;
+  --layer: #171719;
+  --layer-2: #1d1d20;
+  --ink: #faf9f6;
+  --muted: rgba(250, 249, 246, 0.74);
+  --faint: rgba(250, 249, 246, 0.56);
+  --line: rgba(250, 249, 246, 0.14);
+  --line-strong: rgb(var(--accent-rgb) / 0.34);
+  --accent: #e7c773;
+  --accent-rgb: 231 199 115;
+  --accent-soft: #f1dfab;
+  --green: #a6d4b7;
+  --success-rgb: 166 212 183;
   --orange: #ff7043;
   --sans: Inter, "SF Pro Text", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
@@ -44,9 +46,9 @@ body {
   overflow-x: hidden;
   border-radius: 12px;
   background:
-    radial-gradient(circle at 68% -20%, rgba(0, 246, 255, 0.09), transparent 36rem),
-    radial-gradient(circle at 8% 8%, rgba(199, 255, 71, 0.04), transparent 24rem),
-    linear-gradient(180deg, #030606, #000 52%),
+    radial-gradient(circle at 68% -20%, rgb(var(--accent-rgb) / 0.09), transparent 36rem),
+    radial-gradient(circle at 8% 8%, rgb(var(--success-rgb) / 0.04), transparent 24rem),
+    linear-gradient(180deg, #171719, var(--bg) 52%),
     var(--bg);
 }
 
@@ -90,18 +92,14 @@ select {
 }
 
 ::selection {
-  background: var(--cyan);
-  color: #001011;
+  background: var(--accent);
+  color: #15120b;
 }
 
 .app-shell {
   min-height: 100vh;
   overflow: hidden;
   border-radius: inherit;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.014) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 246, 255, 0.022) 1px, transparent 1px);
-  background-size: 100% 4px, 76px 100%;
 }
 
 .titlebar {
@@ -113,7 +111,7 @@ select {
   align-items: center;
   height: 56px;
   padding: 0 14px 0 20px;
-  border-bottom: 1px solid rgba(0, 246, 255, 0.24);
+  border-bottom: 1px solid rgb(var(--accent-rgb) / 0.24);
   background: rgba(0, 0, 0, 0.94);
   user-select: none;
 }
@@ -125,17 +123,37 @@ select {
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 760;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  gap: 8px;
+  width: fit-content;
+  color: var(--ink);
+  font-family: var(--sans);
 }
 
-.brand img {
-  width: 22px;
+.brand-wordmark {
+  position: relative;
+  display: block;
+  width: 52px;
   height: 22px;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+.brand-wordmark img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  max-width: none;
+  height: 68px;
+  transform: translate(-50%, -50%);
+}
+
+.brand-product {
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .titlebar-status {
@@ -158,7 +176,7 @@ select {
 
 .status-online {
   background: var(--green);
-  box-shadow: 0 0 12px rgba(199, 255, 71, 0.55);
+  box-shadow: 0 0 12px rgb(var(--success-rgb) / 0.55);
 }
 
 .status-error {
@@ -223,7 +241,7 @@ main {
 
 .truth-strip svg {
   grid-row: 1 / 3;
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 .truth-strip span {
@@ -285,7 +303,7 @@ main {
 }
 
 .connect-strip svg {
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 .connect-strip label {
@@ -307,7 +325,7 @@ main {
 }
 
 .connect-strip input::placeholder {
-  color: rgba(245, 251, 250, 0.28);
+  color: rgba(250, 249, 246, 0.28);
 }
 
 .connect-strip button {
@@ -315,7 +333,7 @@ main {
   padding: 0 13px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: rgba(0, 246, 255, 0.08);
+  background: rgb(var(--accent-rgb) / 0.08);
   color: var(--ink);
   font-family: var(--mono);
   font-size: 9px;
@@ -342,7 +360,7 @@ main {
 .share-address code {
   min-width: 0;
   overflow: hidden;
-  color: var(--cyan-soft);
+  color: var(--accent-soft);
   font-size: 9px;
   text-overflow: ellipsis;
   user-select: text;
@@ -355,16 +373,16 @@ main {
   grid-template-columns: minmax(250px, 0.42fr) minmax(0, 1.58fr);
   min-height: 170px;
   overflow: hidden;
-  border-top: 1px solid rgba(0, 246, 255, 0.62);
-  border-bottom: 1px solid rgba(0, 246, 255, 0.34);
+  border-top: 1px solid rgb(var(--accent-rgb) / 0.62);
+  border-bottom: 1px solid rgb(var(--accent-rgb) / 0.34);
   background:
-    linear-gradient(180deg, rgba(0, 246, 255, 0.065), transparent 42%),
-    repeating-linear-gradient(90deg, rgba(0, 246, 255, 0.08) 0 1px, transparent 1px 88px),
+    linear-gradient(180deg, rgb(var(--accent-rgb) / 0.065), transparent 42%),
+    repeating-linear-gradient(90deg, rgb(var(--accent-rgb) / 0.08) 0 1px, transparent 1px 88px),
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 7px),
-    #010303;
+    #141415;
   box-shadow:
-    inset 0 1px 0 rgba(245, 251, 250, 0.08),
-    0 0 86px rgba(0, 246, 255, 0.085);
+    inset 0 1px 0 rgba(250, 249, 246, 0.08),
+    0 0 86px rgb(var(--accent-rgb) / 0.085);
   font-family: var(--mono);
   text-transform: uppercase;
 }
@@ -374,7 +392,7 @@ main {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(0, 246, 255, 0.12), transparent);
+  background: linear-gradient(90deg, transparent, rgb(var(--accent-rgb) / 0.12), transparent);
   mix-blend-mode: screen;
   opacity: 0.48;
   transform: translateX(-60%);
@@ -386,8 +404,8 @@ main {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  border-left: 1px solid rgba(0, 246, 255, 0.28);
-  border-right: 1px solid rgba(0, 246, 255, 0.28);
+  border-left: 1px solid rgb(var(--accent-rgb) / 0.28);
+  border-right: 1px solid rgb(var(--accent-rgb) / 0.28);
 }
 
 .runtime-terminal > * {
@@ -398,8 +416,8 @@ main {
 .terminal-controls {
   display: grid;
   grid-template-rows: repeat(2, minmax(0, 1fr));
-  border-left: 1px solid rgba(0, 246, 255, 0.26);
-  border-right: 1px solid rgba(0, 246, 255, 0.2);
+  border-left: 1px solid rgb(var(--accent-rgb) / 0.26);
+  border-right: 1px solid rgb(var(--accent-rgb) / 0.2);
 }
 
 .terminal-controls label {
@@ -408,7 +426,7 @@ main {
   min-width: 0;
   min-height: 0;
   padding: 12px 18px;
-  border-bottom: 1px solid rgba(0, 246, 255, 0.18);
+  border-bottom: 1px solid rgb(var(--accent-rgb) / 0.18);
 }
 
 .terminal-controls label:last-child {
@@ -433,7 +451,7 @@ main {
   margin-top: 8px;
   padding: 0 0 6px;
   border: 0;
-  border-bottom: 1px solid rgba(0, 246, 255, 0.36);
+  border-bottom: 1px solid rgb(var(--accent-rgb) / 0.36);
   border-radius: 0;
   outline: 0;
   background: transparent;
@@ -447,7 +465,7 @@ main {
 }
 
 .terminal-controls select:disabled {
-  color: rgba(245, 251, 250, 0.34);
+  color: rgba(250, 249, 246, 0.34);
 }
 
 .terminal-controls select:focus {
@@ -465,7 +483,7 @@ main {
   display: grid;
   grid-template-columns: minmax(230px, 1.32fr) repeat(3, minmax(135px, 0.92fr));
   min-width: 0;
-  border-bottom: 1px solid rgba(0, 246, 255, 0.18);
+  border-bottom: 1px solid rgb(var(--accent-rgb) / 0.18);
 }
 
 .metric-card {
@@ -475,9 +493,9 @@ main {
   min-width: 0;
   min-height: 98px;
   padding: 13px 16px 12px;
-  border-left: 1px solid rgba(0, 246, 255, 0.12);
+  border-left: 1px solid rgb(var(--accent-rgb) / 0.12);
   background:
-    linear-gradient(135deg, rgba(0, 246, 255, 0.08), transparent 45%),
+    linear-gradient(135deg, rgb(var(--accent-rgb) / 0.08), transparent 45%),
     rgba(0, 0, 0, 0.26);
   overflow: hidden;
 }
@@ -495,14 +513,14 @@ main {
 
 .metric-card-wide {
   background:
-    radial-gradient(circle at 22% 18%, rgba(199, 255, 71, 0.13), transparent 34%),
-    linear-gradient(135deg, rgba(0, 246, 255, 0.13), transparent 48%),
+    radial-gradient(circle at 22% 18%, rgb(var(--success-rgb) / 0.13), transparent 34%),
+    linear-gradient(135deg, rgb(var(--accent-rgb) / 0.13), transparent 48%),
     rgba(0, 0, 0, 0.3);
 }
 
 .terminal-metrics svg {
   margin-bottom: 6px;
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 .terminal-metrics strong {
@@ -516,7 +534,7 @@ main {
   letter-spacing: 0;
   line-height: 0.84;
   text-overflow: ellipsis;
-  text-shadow: 0 0 28px rgba(199, 255, 71, 0.24);
+  text-shadow: 0 0 28px rgb(var(--success-rgb) / 0.24);
   white-space: nowrap;
 }
 
@@ -535,15 +553,15 @@ main {
 
 .terminal-progress {
   height: 6px;
-  background: rgba(245, 251, 250, 0.08);
+  background: rgba(250, 249, 246, 0.08);
   overflow: hidden;
 }
 
 .terminal-progress span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, var(--cyan), var(--green));
-  box-shadow: 0 0 24px rgba(199, 255, 71, 0.62);
+  background: linear-gradient(90deg, var(--accent), var(--green));
+  box-shadow: 0 0 24px rgb(var(--success-rgb) / 0.62);
   transition: width 180ms linear;
 }
 
@@ -557,7 +575,7 @@ main {
   gap: 4px;
   padding: 9px 14px 10px;
   background:
-    linear-gradient(90deg, rgba(0, 246, 255, 0.045), transparent 54%),
+    linear-gradient(90deg, rgb(var(--accent-rgb) / 0.045), transparent 54%),
     rgba(0, 0, 0, 0.24);
   overflow: hidden;
 }
@@ -629,13 +647,13 @@ main {
   height: 5px;
   margin-top: 8px;
   overflow: hidden;
-  background: rgba(245, 251, 250, 0.08);
+  background: rgba(250, 249, 246, 0.08);
 }
 
 .progress-track span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, var(--cyan), var(--green));
+  background: linear-gradient(90deg, var(--accent), var(--green));
   transition: width 220ms ease;
 }
 
@@ -649,12 +667,12 @@ main {
 .panel {
   min-height: 390px;
   padding: 22px;
-  border: 1px solid rgba(0, 246, 255, 0.18);
+  border: 1px solid rgb(var(--accent-rgb) / 0.18);
   border-radius: 0;
   background:
-    linear-gradient(180deg, rgba(0, 246, 255, 0.035), transparent 38%),
+    linear-gradient(180deg, rgb(var(--accent-rgb) / 0.035), transparent 38%),
     rgba(0, 0, 0, 0.44);
-  box-shadow: inset 3px 0 0 rgba(0, 246, 255, 0.18);
+  box-shadow: inset 3px 0 0 rgb(var(--accent-rgb) / 0.18);
 }
 
 .section-heading {
@@ -662,11 +680,11 @@ main {
   align-items: flex-start;
   gap: 14px;
   padding-bottom: 16px;
-  border-bottom: 1px solid rgba(0, 246, 255, 0.16);
+  border-bottom: 1px solid rgb(var(--accent-rgb) / 0.16);
 }
 
 .section-heading > span {
-  color: var(--cyan);
+  color: var(--accent);
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.16em;
@@ -710,7 +728,7 @@ form > label,
   min-height: 52px;
   margin-bottom: 22px;
   padding: 0 15px;
-  border: 1px solid rgba(0, 246, 255, 0.2);
+  border: 1px solid rgb(var(--accent-rgb) / 0.2);
   border-radius: 0;
   background: rgba(0, 0, 0, 0.34);
   color: var(--faint);
@@ -719,7 +737,7 @@ form > label,
 
 .input-shell:focus-within {
   border-color: var(--line-strong);
-  box-shadow: inset 3px 0 0 rgba(199, 255, 71, 0.56);
+  box-shadow: inset 3px 0 0 rgb(var(--success-rgb) / 0.56);
 }
 
 .input-shell input {
@@ -734,7 +752,7 @@ form > label,
 }
 
 .input-shell input::placeholder {
-  color: rgba(245, 251, 250, 0.3);
+  color: rgba(250, 249, 246, 0.3);
 }
 
 .textarea-shell {
@@ -757,7 +775,7 @@ form > label,
 }
 
 .textarea-shell textarea::placeholder {
-  color: rgba(245, 251, 250, 0.3);
+  color: rgba(250, 249, 246, 0.3);
 }
 
 .advanced-skill {
@@ -767,7 +785,7 @@ form > label,
 .advanced-skill summary {
   width: fit-content;
   margin-bottom: 10px;
-  color: var(--cyan-soft);
+  color: var(--accent-soft);
   cursor: pointer;
   font-family: var(--mono);
   font-size: 10px;
@@ -776,7 +794,7 @@ form > label,
 }
 
 .input-shell > span {
-  color: var(--cyan-soft);
+  color: var(--accent-soft);
   font-family: var(--mono);
   font-size: 11px;
 }
@@ -803,7 +821,7 @@ form > label,
   gap: 10px;
   margin: 26px 0;
   padding: 18px;
-  border: 1px solid rgba(245, 251, 250, 0.09);
+  border: 1px solid rgba(250, 249, 246, 0.09);
   border-radius: 9px;
   background: rgba(0, 0, 0, 0.18);
 }
@@ -838,9 +856,9 @@ form > label,
   gap: 10px;
   min-height: 48px;
   padding: 0 20px;
-  border: 1px solid rgba(0, 246, 255, 0.42);
+  border: 1px solid rgb(var(--accent-rgb) / 0.42);
   border-radius: 0;
-  background: rgba(0, 246, 255, 0.095);
+  background: rgb(var(--accent-rgb) / 0.095);
   color: var(--ink);
   font-family: var(--mono);
   font-size: 10px;
@@ -857,8 +875,8 @@ form > label,
 .primary-action:hover:not(:disabled),
 .job-footer button:hover {
   transform: translateY(-1px);
-  border-color: var(--cyan);
-  background: rgba(0, 246, 255, 0.16);
+  border-color: var(--accent);
+  background: rgb(var(--accent-rgb) / 0.16);
 }
 
 .spin {
@@ -877,7 +895,7 @@ form > label,
   padding-top: 14px;
   overflow: auto;
   scroll-snap-type: y mandatory;
-  scrollbar-color: var(--cyan) rgba(245, 251, 250, 0.06);
+  scrollbar-color: var(--accent) rgba(250, 249, 246, 0.06);
   scrollbar-width: thin;
 }
 
@@ -895,12 +913,12 @@ form > label,
 .intelligence-card {
   margin-top: 0;
   padding: 18px;
-  border: 1px solid rgba(0, 246, 255, 0.18);
+  border: 1px solid rgb(var(--accent-rgb) / 0.18);
   background:
-    radial-gradient(circle at 78% 12%, rgba(199, 255, 71, 0.1), transparent 28%),
-    linear-gradient(90deg, rgba(0, 246, 255, 0.055), transparent 44%),
+    radial-gradient(circle at 78% 12%, rgb(var(--success-rgb) / 0.1), transparent 28%),
+    linear-gradient(90deg, rgb(var(--accent-rgb) / 0.055), transparent 44%),
     rgba(0, 0, 0, 0.36);
-  box-shadow: inset 3px 0 0 rgba(199, 255, 71, 0.28);
+  box-shadow: inset 3px 0 0 rgb(var(--success-rgb) / 0.28);
 }
 
 .intelligence-topline,
@@ -922,13 +940,13 @@ form > label,
 .intelligence-topline span {
   width: fit-content;
   padding: 4px 8px;
-  border: 1px solid rgba(199, 255, 71, 0.3);
+  border: 1px solid rgb(var(--success-rgb) / 0.3);
   color: var(--green);
 }
 
 .intelligence-topline code {
   overflow: hidden;
-  color: var(--cyan-soft);
+  color: var(--accent-soft);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -966,15 +984,15 @@ form > label,
   align-content: center;
   min-height: 126px;
   padding: 14px;
-  border: 1px solid rgba(0, 246, 255, 0.18);
+  border: 1px solid rgb(var(--accent-rgb) / 0.18);
   background:
-    repeating-linear-gradient(90deg, rgba(0, 246, 255, 0.05) 0 1px, transparent 1px 16px),
-    rgba(1, 7, 7, 0.72);
+    repeating-linear-gradient(90deg, rgb(var(--accent-rgb) / 0.05) 0 1px, transparent 1px 16px),
+    rgba(15, 15, 17, 0.72);
   text-transform: uppercase;
 }
 
 .target-radar svg {
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 .target-radar span {
@@ -1001,10 +1019,10 @@ form > label,
   gap: 8px;
   min-height: 126px;
   padding: 12px;
-  border: 1px solid rgba(0, 246, 255, 0.18);
+  border: 1px solid rgb(var(--accent-rgb) / 0.18);
   background:
-    repeating-linear-gradient(90deg, rgba(0, 246, 255, 0.05) 0 1px, transparent 1px 16px),
-    rgba(1, 7, 7, 0.72);
+    repeating-linear-gradient(90deg, rgb(var(--accent-rgb) / 0.05) 0 1px, transparent 1px 16px),
+    rgba(15, 15, 17, 0.72);
 }
 
 .runtime-radar label {
@@ -1030,11 +1048,11 @@ form > label,
   width: 100%;
   min-width: 0;
   height: 29px;
-  border: 1px solid rgba(0, 246, 255, 0.18);
+  border: 1px solid rgb(var(--accent-rgb) / 0.18);
   border-radius: 0;
   outline: 0;
   background:
-    linear-gradient(90deg, rgba(0, 246, 255, 0.075), transparent),
+    linear-gradient(90deg, rgb(var(--accent-rgb) / 0.075), transparent),
     rgba(0, 0, 0, 0.34);
   color: var(--green);
   font-family: var(--mono);
@@ -1045,12 +1063,12 @@ form > label,
 }
 
 .runtime-radar select:disabled {
-  color: rgba(245, 251, 250, 0.28);
+  color: rgba(250, 249, 246, 0.28);
 }
 
 .runtime-radar select:focus {
   border-color: var(--green);
-  box-shadow: 0 0 0 1px rgba(199, 255, 71, 0.22);
+  box-shadow: 0 0 0 1px rgb(var(--success-rgb) / 0.22);
 }
 
 .runtime-readiness {
@@ -1060,7 +1078,7 @@ form > label,
   margin: 0;
   overflow: hidden;
   padding: 5px 7px;
-  border: 1px solid rgba(245, 251, 250, 0.1);
+  border: 1px solid rgba(250, 249, 246, 0.1);
   color: var(--faint);
   font-family: var(--mono);
   font-size: 8px;
@@ -1072,8 +1090,8 @@ form > label,
 }
 
 .runtime-readiness.is-ready {
-  border-color: rgba(199, 255, 71, 0.24);
-  background: rgba(199, 255, 71, 0.055);
+  border-color: rgb(var(--success-rgb) / 0.24);
+  background: rgb(var(--success-rgb) / 0.055);
   color: var(--green);
 }
 
@@ -1091,10 +1109,10 @@ form > label,
   justify-content: center;
   gap: 7px;
   margin-top: 2px;
-  border: 1px solid rgba(199, 255, 71, 0.38);
+  border: 1px solid rgb(var(--success-rgb) / 0.38);
   border-radius: 0;
   background:
-    linear-gradient(90deg, rgba(199, 255, 71, 0.13), transparent),
+    linear-gradient(90deg, rgb(var(--success-rgb) / 0.13), transparent),
     rgba(0, 0, 0, 0.32);
   color: var(--ink);
   cursor: pointer;
@@ -1137,12 +1155,12 @@ form > label,
 .runtime-run-button:hover:not(:disabled) {
   border-color: var(--green);
   background:
-    linear-gradient(90deg, rgba(199, 255, 71, 0.2), transparent),
+    linear-gradient(90deg, rgb(var(--success-rgb) / 0.2), transparent),
     rgba(0, 0, 0, 0.42);
 }
 
 .runtime-run-button:disabled {
-  color: rgba(245, 251, 250, 0.46);
+  color: rgba(250, 249, 246, 0.46);
   cursor: default;
 }
 
@@ -1167,10 +1185,10 @@ form > label,
 .watch-grid > div {
   min-width: 0;
   padding: 12px;
-  border: 1px solid rgba(0, 246, 255, 0.13);
+  border: 1px solid rgb(var(--accent-rgb) / 0.13);
   background:
-    linear-gradient(135deg, rgba(0, 246, 255, 0.052), transparent),
-    rgba(1, 7, 7, 0.62);
+    linear-gradient(135deg, rgb(var(--accent-rgb) / 0.052), transparent),
+    rgba(15, 15, 17, 0.62);
 }
 
 .intelligence-grid > button {
@@ -1188,10 +1206,10 @@ form > label,
 
 .telemetry-action:hover,
 .telemetry-action[aria-expanded="true"] {
-  border-color: rgba(199, 255, 71, 0.48);
+  border-color: rgb(var(--success-rgb) / 0.48);
   background:
-    linear-gradient(135deg, rgba(199, 255, 71, 0.09), transparent 52%),
-    rgba(1, 7, 7, 0.78);
+    linear-gradient(135deg, rgb(var(--success-rgb) / 0.09), transparent 52%),
+    rgba(15, 15, 17, 0.78);
 }
 
 .telemetry-action:hover {
@@ -1201,7 +1219,7 @@ form > label,
 .telemetry-action > em {
   display: block;
   margin-top: 10px;
-  color: var(--cyan-soft);
+  color: var(--accent-soft);
   font-family: var(--mono);
   font-size: 8px;
   font-style: normal;
@@ -1245,7 +1263,7 @@ form > label,
 }
 
 .telemetry-grid svg {
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 .telemetry-grid strong {
@@ -1254,7 +1272,7 @@ form > label,
   font-size: clamp(31px, 3.5vw, 44px);
   font-weight: 900;
   letter-spacing: 0;
-  text-shadow: 0 0 16px rgba(199, 255, 71, 0.24);
+  text-shadow: 0 0 16px rgb(var(--success-rgb) / 0.24);
 }
 
 .telemetry-grid span {
@@ -1301,7 +1319,7 @@ form > label,
 .intelligence-events {
   height: 76px;
   margin-top: 0;
-  border: 1px solid rgba(0, 246, 255, 0.12);
+  border: 1px solid rgb(var(--accent-rgb) / 0.12);
   border-top: 0;
 }
 
@@ -1319,7 +1337,7 @@ form > label,
 
 .watch-grid svg {
   grid-row: 1 / 4;
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 .watch-grid span {
@@ -1357,7 +1375,7 @@ form > label,
 
 .watch-grid strong.target-progress-heading em {
   flex: 0 0 auto;
-  color: var(--cyan-soft);
+  color: var(--accent-soft);
   font-size: 11px;
 }
 
@@ -1369,13 +1387,13 @@ form > label,
 
 .receipt-inspector {
   margin-top: 14px;
-  border: 1px solid rgba(0, 246, 255, 0.24);
+  border: 1px solid rgb(var(--accent-rgb) / 0.24);
   background:
-    radial-gradient(circle at 86% 0%, rgba(199, 255, 71, 0.08), transparent 28rem),
-    linear-gradient(135deg, rgba(0, 246, 255, 0.045), transparent 46%),
+    radial-gradient(circle at 86% 0%, rgb(var(--success-rgb) / 0.08), transparent 28rem),
+    linear-gradient(135deg, rgb(var(--accent-rgb) / 0.045), transparent 46%),
     rgba(0, 0, 0, 0.74);
   box-shadow:
-    inset 3px 0 0 rgba(199, 255, 71, 0.34),
+    inset 3px 0 0 rgb(var(--success-rgb) / 0.34),
     0 26px 70px rgba(0, 0, 0, 0.3);
 }
 
@@ -1385,11 +1403,11 @@ form > label,
   gap: 24px;
   align-items: start;
   padding: 22px 24px 18px;
-  border-bottom: 1px solid rgba(0, 246, 255, 0.16);
+  border-bottom: 1px solid rgb(var(--accent-rgb) / 0.16);
 }
 
 .receipt-inspector-kicker {
-  color: var(--cyan);
+  color: var(--accent);
   font-family: var(--mono);
   font-size: 9px;
   letter-spacing: 0.18em;
@@ -1420,20 +1438,20 @@ form > label,
   height: 36px;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(245, 251, 250, 0.16);
+  border: 1px solid rgba(250, 249, 246, 0.16);
   background: rgba(255, 255, 255, 0.025);
   color: var(--faint);
 }
 
 .inspector-close:hover {
-  border-color: var(--cyan);
+  border-color: var(--accent);
   color: var(--ink);
 }
 
 .receipt-filters {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-bottom: 1px solid rgba(0, 246, 255, 0.16);
+  border-bottom: 1px solid rgb(var(--accent-rgb) / 0.16);
 }
 
 .receipt-filters button {
@@ -1444,7 +1462,7 @@ form > label,
   min-height: 44px;
   padding: 0 16px;
   border: 0;
-  border-right: 1px solid rgba(0, 246, 255, 0.12);
+  border-right: 1px solid rgb(var(--accent-rgb) / 0.12);
   background: rgba(0, 0, 0, 0.26);
   color: var(--faint);
   font-family: var(--mono);
@@ -1465,7 +1483,7 @@ form > label,
 
 .receipt-filters button:hover,
 .receipt-filters button.is-active {
-  background: rgba(0, 246, 255, 0.08);
+  background: rgb(var(--accent-rgb) / 0.08);
   color: var(--ink);
 }
 
@@ -1487,9 +1505,9 @@ form > label,
   min-width: 0;
   max-height: 680px;
   padding: 12px;
-  border-right: 1px solid rgba(0, 246, 255, 0.14);
+  border-right: 1px solid rgb(var(--accent-rgb) / 0.14);
   overflow: auto;
-  scrollbar-color: var(--cyan) rgba(245, 251, 250, 0.06);
+  scrollbar-color: var(--accent) rgba(250, 249, 246, 0.06);
   scrollbar-width: thin;
 }
 
@@ -1507,7 +1525,7 @@ form > label,
 }
 
 .receipt-list-heading small {
-  color: var(--cyan-soft);
+  color: var(--accent-soft);
   font-size: inherit;
 }
 
@@ -1518,7 +1536,7 @@ form > label,
   gap: 5px;
   padding: 12px;
   border: 1px solid transparent;
-  border-bottom-color: rgba(245, 251, 250, 0.08);
+  border-bottom-color: rgba(250, 249, 246, 0.08);
   background: transparent;
   color: var(--muted);
   font-family: var(--mono);
@@ -1527,8 +1545,8 @@ form > label,
 
 .receipt-list > button:hover,
 .receipt-list > button.is-selected {
-  border-color: rgba(0, 246, 255, 0.24);
-  background: rgba(0, 246, 255, 0.055);
+  border-color: rgb(var(--accent-rgb) / 0.24);
+  background: rgb(var(--accent-rgb) / 0.055);
 }
 
 .receipt-list > button.is-selected {
@@ -1536,7 +1554,7 @@ form > label,
 }
 
 .receipt-list > button span {
-  color: var(--cyan-soft);
+  color: var(--accent-soft);
   font-size: 8px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1571,7 +1589,7 @@ form > label,
   gap: 18px;
   align-items: end;
   padding-bottom: 16px;
-  border-bottom: 1px solid rgba(0, 246, 255, 0.13);
+  border-bottom: 1px solid rgb(var(--accent-rgb) / 0.13);
 }
 
 .receipt-state {
@@ -1579,8 +1597,8 @@ form > label,
   align-items: center;
   gap: 6px;
   padding: 5px 8px;
-  border: 1px solid rgba(0, 246, 255, 0.22);
-  color: var(--cyan-soft);
+  border: 1px solid rgb(var(--accent-rgb) / 0.22);
+  color: var(--accent-soft);
   font-family: var(--mono);
   font-size: 8px;
   letter-spacing: 0.12em;
@@ -1588,7 +1606,7 @@ form > label,
 }
 
 .receipt-state-verified {
-  border-color: rgba(199, 255, 71, 0.32);
+  border-color: rgb(var(--success-rgb) / 0.32);
   color: var(--green);
 }
 
@@ -1619,8 +1637,8 @@ form > label,
   min-height: 68px;
   align-content: center;
   padding: 10px;
-  border: 1px solid rgba(199, 255, 71, 0.26);
-  background: rgba(199, 255, 71, 0.04);
+  border: 1px solid rgb(var(--success-rgb) / 0.26);
+  background: rgb(var(--success-rgb) / 0.04);
   text-align: center;
 }
 
@@ -1650,14 +1668,14 @@ form > label,
 .proof-stage-grid > section {
   min-width: 0;
   padding: 13px;
-  border: 1px solid rgba(245, 251, 250, 0.1);
+  border: 1px solid rgba(250, 249, 246, 0.1);
   background: rgba(0, 0, 0, 0.3);
 }
 
 .proof-stage-grid > section.is-complete {
-  border-color: rgba(199, 255, 71, 0.2);
+  border-color: rgb(var(--success-rgb) / 0.2);
   background:
-    linear-gradient(135deg, rgba(199, 255, 71, 0.055), transparent 46%),
+    linear-gradient(135deg, rgb(var(--success-rgb) / 0.055), transparent 46%),
     rgba(0, 0, 0, 0.3);
 }
 
@@ -1719,7 +1737,7 @@ form > label,
 }
 
 .proof-stage-grid code {
-  color: var(--cyan-soft);
+  color: var(--accent-soft);
 }
 
 .proof-caveat {
@@ -1733,7 +1751,7 @@ form > label,
 
 .raw-receipt {
   margin-top: 10px;
-  border: 1px solid rgba(0, 246, 255, 0.13);
+  border: 1px solid rgb(var(--accent-rgb) / 0.13);
   background: rgba(0, 0, 0, 0.26);
 }
 
@@ -1743,7 +1761,7 @@ form > label,
   align-items: center;
   gap: 8px;
   padding: 0 12px;
-  color: var(--cyan-soft);
+  color: var(--accent-soft);
   cursor: pointer;
   font-family: var(--mono);
   font-size: 8px;
@@ -1756,7 +1774,7 @@ form > label,
   max-height: 340px;
   margin: 0;
   padding: 14px;
-  border-top: 1px solid rgba(0, 246, 255, 0.1);
+  border-top: 1px solid rgb(var(--accent-rgb) / 0.1);
   overflow: auto;
   color: var(--muted);
   font-family: var(--mono);
@@ -1778,7 +1796,7 @@ form > label,
 }
 
 .receipt-empty-state svg {
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 .receipt-empty-state strong {
@@ -1808,7 +1826,7 @@ form > label,
 
 .receipt-empty-state li {
   padding: 10px;
-  border: 1px solid rgba(0, 246, 255, 0.14);
+  border: 1px solid rgb(var(--accent-rgb) / 0.14);
   color: var(--muted);
   font-family: var(--mono);
   font-size: 8px;
@@ -1824,7 +1842,7 @@ form > label,
   padding-top: 14px;
   overflow: auto;
   scroll-snap-type: y mandatory;
-  scrollbar-color: var(--cyan) rgba(245, 251, 250, 0.06);
+  scrollbar-color: var(--accent) rgba(250, 249, 246, 0.06);
   scrollbar-width: thin;
 }
 
@@ -1834,12 +1852,12 @@ form > label,
   gap: 18px;
   padding: 18px;
   min-height: 168px;
-  border: 1px solid rgba(0, 246, 255, 0.16);
+  border: 1px solid rgb(var(--accent-rgb) / 0.16);
   border-radius: 0;
   background:
-    linear-gradient(90deg, rgba(0, 246, 255, 0.055), transparent 38%),
+    linear-gradient(90deg, rgb(var(--accent-rgb) / 0.055), transparent 38%),
     rgba(0, 0, 0, 0.34);
-  box-shadow: inset 3px 0 0 rgba(199, 255, 71, 0.24);
+  box-shadow: inset 3px 0 0 rgb(var(--success-rgb) / 0.24);
   scroll-snap-align: start;
 }
 
@@ -1874,10 +1892,10 @@ form > label,
   max-width: min(620px, 100%);
   overflow: hidden;
   padding: 7px 10px;
-  border: 1px solid rgba(0, 246, 255, 0.18);
+  border: 1px solid rgb(var(--accent-rgb) / 0.18);
   border-radius: 0;
-  background: rgba(0, 246, 255, 0.055);
-  color: var(--cyan-soft);
+  background: rgb(var(--accent-rgb) / 0.055);
+  color: var(--accent-soft);
   font-family: var(--mono);
   font-size: 10px;
   text-overflow: ellipsis;
@@ -1885,8 +1903,8 @@ form > label,
 }
 
 .campaign-target code {
-  border-color: rgba(199, 255, 71, 0.2);
-  background: rgba(199, 255, 71, 0.045);
+  border-color: rgb(var(--success-rgb) / 0.2);
+  background: rgb(var(--success-rgb) / 0.045);
   color: var(--green);
 }
 
@@ -1905,9 +1923,9 @@ form > label,
   gap: 8px;
   min-height: 36px;
   padding: 0 13px;
-  border: 1px solid rgba(0, 246, 255, 0.34);
+  border: 1px solid rgb(var(--accent-rgb) / 0.34);
   border-radius: 0;
-  background: rgba(0, 246, 255, 0.08);
+  background: rgb(var(--accent-rgb) / 0.08);
   color: var(--ink);
   font-family: var(--mono);
   font-size: 9px;
@@ -1918,7 +1936,7 @@ form > label,
 .campaign-progress {
   margin-top: 14px;
   padding: 11px;
-  border: 1px solid rgba(0, 246, 255, 0.16);
+  border: 1px solid rgb(var(--accent-rgb) / 0.16);
   border-radius: 0;
   background: rgba(0, 0, 0, 0.28);
 }
@@ -1953,7 +1971,7 @@ form > label,
 .work-unit-dropdown {
   grid-column: 1 / -1;
   margin-top: 16px;
-  border: 1px solid rgba(0, 246, 255, 0.15);
+  border: 1px solid rgb(var(--accent-rgb) / 0.15);
   background: rgba(0, 0, 0, 0.22);
 }
 
@@ -1975,7 +1993,7 @@ form > label,
 
 .work-unit-dropdown summary::before {
   content: "+";
-  color: var(--cyan);
+  color: var(--accent);
   font-family: var(--mono);
   font-size: 13px;
   justify-self: start;
@@ -1989,7 +2007,7 @@ form > label,
 
 .work-unit-dropdown summary span {
   padding-left: 18px;
-  color: var(--cyan-soft);
+  color: var(--accent-soft);
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.12em;
@@ -2006,7 +2024,7 @@ form > label,
 }
 
 .work-unit-dropdown[open] summary {
-  border-bottom: 1px solid rgba(0, 246, 255, 0.14);
+  border-bottom: 1px solid rgb(var(--accent-rgb) / 0.14);
 }
 
 .work-unit-list {
@@ -2015,7 +2033,7 @@ form > label,
   max-height: 310px;
   padding: 10px;
   overflow: auto;
-  scrollbar-color: var(--cyan) rgba(245, 251, 250, 0.06);
+  scrollbar-color: var(--accent) rgba(250, 249, 246, 0.06);
   scrollbar-width: thin;
 }
 
@@ -2026,10 +2044,10 @@ form > label,
   gap: 8px;
   min-height: 58px;
   padding: 10px 11px;
-  border: 1px solid rgba(0, 246, 255, 0.14);
+  border: 1px solid rgb(var(--accent-rgb) / 0.14);
   background:
-    linear-gradient(90deg, rgba(0, 246, 255, 0.045), transparent 54%),
-    rgba(1, 7, 7, 0.62);
+    linear-gradient(90deg, rgb(var(--accent-rgb) / 0.045), transparent 54%),
+    rgba(15, 15, 17, 0.62);
 }
 
 .work-unit-main {
@@ -2080,8 +2098,8 @@ form > label,
   width: fit-content;
   max-width: 100%;
   padding: 4px 7px;
-  border: 1px solid rgba(0, 246, 255, 0.24);
-  color: var(--cyan-soft) !important;
+  border: 1px solid rgb(var(--accent-rgb) / 0.24);
+  color: var(--accent-soft) !important;
 }
 
 .unit-pill.claimed,
@@ -2089,7 +2107,7 @@ form > label,
 .unit-pill.accepted,
 .unit-pill.running,
 .unit-pill.completed {
-  border-color: rgba(199, 255, 71, 0.28);
+  border-color: rgb(var(--success-rgb) / 0.28);
   color: var(--green) !important;
 }
 
@@ -2109,9 +2127,9 @@ form > label,
   min-height: 32px;
   min-width: 78px;
   padding: 0 11px;
-  border: 1px solid rgba(199, 255, 71, 0.34);
+  border: 1px solid rgb(var(--success-rgb) / 0.34);
   border-radius: 0;
-  background: rgba(199, 255, 71, 0.075);
+  background: rgb(var(--success-rgb) / 0.075);
   color: var(--ink);
   font-family: var(--mono);
   font-size: 9px;
@@ -2121,7 +2139,7 @@ form > label,
 
 .work-unit-action button:hover:not(:disabled) {
   border-color: var(--green);
-  background: rgba(199, 255, 71, 0.14);
+  background: rgb(var(--success-rgb) / 0.14);
 }
 
 .work-unit-action .needs-action-button {
@@ -2161,11 +2179,11 @@ form > label,
   min-height: 36px;
   margin-top: 4px;
   padding: 0 13px;
-  border: 1px solid rgba(0, 246, 255, 0.3);
+  border: 1px solid rgb(var(--accent-rgb) / 0.3);
   background:
-    linear-gradient(90deg, rgba(0, 246, 255, 0.09), transparent),
+    linear-gradient(90deg, rgb(var(--accent-rgb) / 0.09), transparent),
     rgba(0, 0, 0, 0.28);
-  color: var(--cyan-soft);
+  color: var(--accent-soft);
   font-family: var(--mono);
   font-size: 8px;
   font-weight: 760;
@@ -2183,12 +2201,12 @@ form > label,
   min-height: 214px;
   overflow: hidden;
   padding: 18px;
-  border: 1px solid rgba(0, 246, 255, 0.16);
+  border: 1px solid rgb(var(--accent-rgb) / 0.16);
   border-radius: 0;
   background:
-    linear-gradient(90deg, rgba(0, 246, 255, 0.045), transparent 44%),
+    linear-gradient(90deg, rgb(var(--accent-rgb) / 0.045), transparent 44%),
     rgba(0, 0, 0, 0.34);
-  box-shadow: inset 3px 0 0 rgba(0, 246, 255, 0.24);
+  box-shadow: inset 3px 0 0 rgb(var(--accent-rgb) / 0.24);
   scroll-snap-align: start;
 }
 
@@ -2206,9 +2224,9 @@ form > label,
 
 .job-status {
   padding: 4px 8px;
-  border: 1px solid rgba(0, 246, 255, 0.28);
+  border: 1px solid rgb(var(--accent-rgb) / 0.28);
   border-radius: 0;
-  color: var(--cyan-soft);
+  color: var(--accent-soft);
 }
 
 .job-status.negotiating {
@@ -2221,7 +2239,7 @@ form > label,
 .job-status.executing,
 .job-status.settled,
 .job-status.attested {
-  border-color: rgba(199, 255, 71, 0.32);
+  border-color: rgb(var(--success-rgb) / 0.32);
   color: var(--green);
 }
 
@@ -2257,7 +2275,7 @@ form > label,
 
 .repo-meta span {
   padding: 5px 8px;
-  border: 1px solid rgba(245, 251, 250, 0.09);
+  border: 1px solid rgba(250, 249, 246, 0.09);
   border-radius: 0;
   color: var(--faint);
   font-family: var(--mono);
@@ -2268,7 +2286,7 @@ form > label,
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  border-color: rgba(199, 255, 71, 0.25);
+  border-color: rgb(var(--success-rgb) / 0.25);
   color: var(--green);
 }
 
@@ -2279,7 +2297,7 @@ form > label,
   gap: 16px;
   margin-top: 18px;
   padding-top: 16px;
-  border-top: 1px solid rgba(245, 251, 250, 0.08);
+  border-top: 1px solid rgba(250, 249, 246, 0.08);
 }
 
 .job-footer > div:first-child {
@@ -2319,7 +2337,7 @@ footer {
   flex-wrap: wrap;
   gap: 10px 26px;
   padding: 24px 2px 0;
-  color: rgba(245, 251, 250, 0.52);
+  color: rgba(250, 249, 246, 0.52);
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.07em;
@@ -2353,19 +2371,12 @@ footer {
   align-items: stretch;
   margin-bottom: 16px;
   padding: 28px;
-  border-top: 1px solid rgba(0, 246, 255, 0.54);
-  border-bottom: 1px solid rgba(0, 246, 255, 0.24);
+  border-top: 1px solid rgb(var(--accent-rgb) / 0.54);
+  border-bottom: 1px solid rgb(var(--accent-rgb) / 0.24);
   background:
-    linear-gradient(90deg, rgba(0, 246, 255, 0.08), transparent 48%),
-    repeating-linear-gradient(90deg, rgba(0, 246, 255, 0.06) 0 1px, transparent 1px 82px),
-    #010303;
-}
-
-.campaign-hero span {
-  color: var(--cyan);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.28em;
+    linear-gradient(90deg, rgb(var(--accent-rgb) / 0.08), transparent 48%),
+    repeating-linear-gradient(90deg, rgb(var(--accent-rgb) / 0.06) 0 1px, transparent 1px 82px),
+    #141415;
 }
 
 .campaign-hero h1 {
@@ -2395,7 +2406,7 @@ footer {
 .proof-grid > div {
   min-width: 0;
   padding: 14px;
-  border: 1px solid rgba(0, 246, 255, 0.16);
+  border: 1px solid rgb(var(--accent-rgb) / 0.16);
   background: rgba(0, 0, 0, 0.34);
 }
 
@@ -2432,16 +2443,16 @@ footer {
 
 .campaign-admin-card {
   padding: 22px;
-  border: 1px solid rgba(0, 246, 255, 0.18);
+  border: 1px solid rgb(var(--accent-rgb) / 0.18);
   background:
-    linear-gradient(180deg, rgba(0, 246, 255, 0.035), transparent 38%),
+    linear-gradient(180deg, rgb(var(--accent-rgb) / 0.035), transparent 38%),
     rgba(0, 0, 0, 0.44);
-  box-shadow: inset 3px 0 0 rgba(0, 246, 255, 0.18);
+  box-shadow: inset 3px 0 0 rgb(var(--accent-rgb) / 0.18);
 }
 
 .proof-card h3 {
   margin: 22px 0 10px;
-  color: var(--cyan-soft);
+  color: var(--accent-soft);
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.16em;
@@ -2464,8 +2475,8 @@ footer {
   gap: 10px;
   align-items: center;
   padding: 10px;
-  border: 1px solid rgba(0, 246, 255, 0.12);
-  background: rgba(1, 7, 7, 0.58);
+  border: 1px solid rgb(var(--accent-rgb) / 0.12);
+  background: rgba(15, 15, 17, 0.58);
   color: var(--muted);
   font-family: var(--mono);
   font-size: 10px;
@@ -2509,7 +2520,7 @@ footer {
 .campaign-admin-metrics span,
 .campaign-admin-work-units span {
   padding: 5px 7px;
-  border: 1px solid rgba(245, 251, 250, 0.08);
+  border: 1px solid rgba(250, 249, 246, 0.08);
   color: var(--faint);
 }
 
@@ -2526,7 +2537,7 @@ footer {
 .campaign-admin-work-units > div {
   grid-template-columns: minmax(0, 1fr) 110px 100px 150px;
   padding: 8px;
-  border: 1px solid rgba(0, 246, 255, 0.1);
+  border: 1px solid rgb(var(--accent-rgb) / 0.1);
   background: rgba(0, 0, 0, 0.22);
 }
 
@@ -2537,9 +2548,9 @@ footer {
 
 .campaign-admin-actions button {
   min-height: 38px;
-  border: 1px solid rgba(0, 246, 255, 0.34);
+  border: 1px solid rgb(var(--accent-rgb) / 0.34);
   border-radius: 0;
-  background: rgba(0, 246, 255, 0.08);
+  background: rgb(var(--accent-rgb) / 0.08);
   color: var(--ink);
   font-family: var(--mono);
   font-size: 9px;
@@ -2548,17 +2559,17 @@ footer {
 }
 
 .campaign-admin-actions button:hover:not(:disabled) {
-  border-color: var(--cyan);
-  background: rgba(0, 246, 255, 0.15);
+  border-color: var(--accent);
+  background: rgb(var(--accent-rgb) / 0.15);
 }
 
 .campaign-export-path {
   display: grid;
   gap: 7px;
   padding: 12px;
-  border: 1px solid rgba(199, 255, 71, 0.28);
+  border: 1px solid rgb(var(--success-rgb) / 0.28);
   background:
-    linear-gradient(90deg, rgba(199, 255, 71, 0.075), transparent 58%),
+    linear-gradient(90deg, rgb(var(--success-rgb) / 0.075), transparent 58%),
     rgba(0, 0, 0, 0.28);
 }
 
@@ -2575,7 +2586,7 @@ footer {
 .campaign-export-path span,
 .report-notice code {
   overflow: hidden;
-  color: var(--cyan-soft);
+  color: var(--accent-soft);
   font-family: var(--mono);
   font-size: 10px;
   text-overflow: ellipsis;
@@ -2646,7 +2657,7 @@ footer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     max-height: 330px;
     border-right: 0;
-    border-bottom: 1px solid rgba(0, 246, 255, 0.14);
+    border-bottom: 1px solid rgb(var(--accent-rgb) / 0.14);
   }
 
   .receipt-list-heading {
@@ -2659,7 +2670,7 @@ footer {
 
   .terminal-controls,
   .terminal-metrics {
-    border-right: 1px solid rgba(0, 246, 255, 0.2);
+    border-right: 1px solid rgb(var(--accent-rgb) / 0.2);
   }
 
 	  .terminal-metrics {

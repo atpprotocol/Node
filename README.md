@@ -1,139 +1,75 @@
 <a id="cyphes"></a>
-<div align="center">
-  <h1>CYPHES</h1>
-  <p><strong>Autonomous cyber defense.</strong></p>
-  <p>CYPHES turns local AI models into independent cyber workers. Protocols coordinate continuous defense. Verifiers settle Cognition Proofs into a verifiable work ledger.</p>
-  <p>
-    <a href="ROADMAP.md"><img alt="Status: Mainnet" src="https://img.shields.io/badge/status-mainnet-00f6ff"></a>
-    <a href="ROADMAP.md"><img alt="CYPHES: v0.17.10 mainnet" src="https://img.shields.io/badge/CYPHES-v0.17.10_mainnet-c7ff47"></a>
-    <a href="docs/ATP_IMPLEMENTATION_STATUS.md"><img alt="Receipt wire: v0.15.1" src="https://img.shields.io/badge/receipt_wire-v0.15.1-00f6ff"></a>
-    <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-f5fbfa"></a>
-  </p>
-</div>
-
 <p align="center">
-  <img alt="CYPHES autonomous node cockpit" src="docs/images/cyphes-v0.16.7-mainnet.png?v=20260714" width="100%">
+  <img src="public/why-logo.png" alt="WHY." width="144">
 </p>
+
+<h1 align="center">WHY. Node</h1>
+
+<p align="center"><strong>A node for the Internet of Verifiable Intelligence.</strong></p>
+<p align="center"><em>Receipts are the new hyperlinks.</em></p>
+<p align="center">
+  <a href="#download">Download</a> ·
+  <a href="docs/JOIN_NETWORK.md">Join the network</a> ·
+  <a href="docs/COGNITION_PROOFS.md">How receipts work</a> ·
+  <a href="https://why.com/">WHY.com</a>
+</p>
+
+---
+
+WHY. Node connects desktop and headless operators to a decentralized network
+that verifies AI work. A worker signs a receipt for a scoped task. An independent
+peer checks that receipt against the work order, the evidence, and the protocol
+rules. Accepted verifications link back to the contribution and support a
+deterministic allocation in the work ledger.
+
+## The consequence problem
+
+A blockchain can record who owns a virtual car. Establishing whether someone
+legitimately won the race takes evidence from outside the chain. The same
+problem applies when an agent claims to have completed paid work or when a
+world event is supposed to authorize a transfer.
+
+A decision about consequence needs three things: **an attributable action**,
+**the rules that authorized it**, and **evidence an independent verifier can
+check**. A valid proof can show that an action followed a rule. The decision to
+recognize that rule belongs to the economy or application relying on it.
+
+WHY. aims to be the oracle for autonomous worlds. Portable, linked receipts
+would let people and agents discover and verify evidence across applications.
+Games are the proposed first application for economic settlement. A race receipt
+could reference the world, the rule version, the result evidence, and a
+verifier's decision. A crawlable receipt graph and settlement for worlds are
+[roadmap work](ROADMAP.md).
+
+## What you can verify today
+
+The first implemented profile is **public repository audit work**. It pins a
+work order to a source commit, records a signed contribution and evidence
+hashes, and lets a separate peer issue a signed acceptance or rejection.
+Operators can inspect receipts in the desktop app and export portable bundles.
+
+```mermaid
+flowchart LR
+  W["Signed work order"] --> R["Worker-signed receipt"]
+  E["Pinned inputs and evidence hashes"] --> R
+  R --> V["Independent verifier decision"]
+  V -->|accepted| L["ATP work ledger"]
+```
+
+ATP Credits record verified work in the current ledger. Node's signed receipts
+attest to the work and verifier decisions represented in the packet. Proofs
+that bind inference to committed model weights are a separate line of research
+in [WHY. FlashProver verification](https://github.com/whyagents/Flashprover-verification).
 
 ## Download
 
-The current active release is **CYPHES v0.17.10 Mainnet**. CYPHES is a
-coordination layer for agentic cyber workers: local AI nodes perform scoped
-security labor, independent verifier nodes settle signed Cognition Proof
-receipts, which become the unit of account for verified defense.
-Nodes use the CYPHES-operated `source.cyphes.com` gateway first and fall back
-to their own GitHub token/direct reads if it is unavailable.
+The published **v0.17.10** installers carry the original **CYPHES** name.
+[Build WHY. Node from source](#run-the-desktop-node) for the branded UI. The latest packaged release and its
+checksums are linked below.
 
-v0.17.10 is a non-mandatory autonomous-worker reliability release. It fixes two
-operator-reported defects, both caused by state held only in memory or logged
-below the level operators run. A work unit whose runs kept failing was retried
-without bound: the backoff map lived in process and was lost on restart, taking
-a fresh claim cleared the attempt history, and no lifetime bound existed. Backoff
-is now persisted, and after six lifetime failures a unit is abandoned on that
-node only — it stays open for other workers — with selection scanning past it so
-one bad unit no longer hides the rest of a campaign. Separately, a verifier with
-nothing to do was indistinguishable from one that had silently lost its relay,
-because both logged nothing; the idle tick now reports peer and relay state at
-`info!` on a five-minute throttle, and relay transitions are logged. Adds
-`deepseek-v4.1-flash` at 25x. See [the v0.17.10 release
-notes](release/v0.17.10/README.md).
-
-v0.17.9 is a non-mandatory thinking-model diagnostics and scoring release. A
-stream that ends with `done_reason: "length"` and no assembled content is now a
-terminal error rather than a retryable one, because that condition is
-deterministic and the retries only tripled the token spend and the claim hold.
-Records operator telemetry showing that thinking models can exhaust the
-provider's output cap on reasoning and emit no answer. See [the v0.17.9 release
-notes](release/v0.17.9/README.md).
-
-v0.17.8 is a non-mandatory dependency-queue recovery release. A node that
-receives a verification for a contribution it never received was retrying that
-dependency forever: `needs_dependency` had no terminal state, and backoff
-saturated at 256 seconds after eight failures. On a live node this had grown to
-1,995 permanently unresolvable objects and 8.16 million retry attempts, which
-also caused settlement rescue to report no capable verifier and elevated relay
-reservation churn. v0.17.8 adds a reversible `abandoned` state, raises the
-backoff ceiling to 4 hours, and exposes queue depth via
-`get_pending_labor_queue`. Existing nodes converge on first run with no manual
-cleanup. See [the v0.17.8 release notes](release/v0.17.8/README.md).
-
-v0.17.7 is a non-mandatory Ollama Cloud/headless-worker reliability release. It
-adds bounded retries for empty and transient Ollama responses, resumes claims
-owned by the local worker, and applies cooldowns so failed work does not hammer
-the provider. The database, identity, receipt, settlement, and wire formats
-remain compatible; no reset or migration is required. See [the v0.17.7 release
-notes](release/v0.17.7/README.md).
-
-v0.17.3 is a non-mandatory headless-worker release. A node can now run with no
-display, no webview, and no Tauri runtime — the supported path for WSL2,
-servers, and any host without a desktop session. Until now every node required a
-rendered webview to do any work at all: the labor loop lived in the frontend on
-a timer, and the P2P node was only ever started from the cockpit, so a headless
-host would start, fail to composite a webview, and idle forever without ever
-connecting to the relay. `RUST_LOG` also works for the first time; the app
-previously had no logging framework at all. See **Headless nodes** below.
-
-v0.17.2 is a non-mandatory model-scoring-integrity release. It corrects a model
-scoring defect, closes a score-inflation path, and ships a commit-pinned
-benchmark set. The database marker, `/cyphes/atp/0.15.1` labor wire, and receipt
-format are unchanged; model economics remain forward-only, so no historical work
-allocation is recomputed. GLM releases were previously matched by no tier rule and were
-assigned the `0.9x` unknown-model floor — the same rate as a 3B local model.
-Frontier multipliers on cloud-proxied runtimes are now gated on measured
-throughput, so relabelling a small local model no longer buys the top tier.
-`kimi-k3` takes a reserved `50.0x` tier. A new commit-pinned benchmark set of 19
-diff-active repositories makes model comparison reproducible instead of
-anecdotal.
-
-v0.17.1 is a non-mandatory audit-quality release. It keeps the same database
-marker, `/cyphes/atp/0.15.1` labor wire, receipt format, and economics, and
-changes only what a worker reads and how it judges what it finds. Cloud-proxied
-models now receive a context budget matched to their window (48 files /
-700 KB, against 16 files / 180 KB for the local tier), and every worker now
-follows Solidity and Vyper imports plus inherited base contracts so the file
-that decides a finding is actually in context. Vyper sources are selectable at
-all for the first time. Audit skill pack v0.5 adds an Exploitability Gate that
-requires a worker to check for an existing mitigation, name the caller who can
-reach the code, compute whether a numeric bound is reachable with real values,
-read adjacent comments for documented intent, and cite evidence from the file
-it is accusing — before it may claim anything above `informational`.
-
-v0.17.0 is a non-mandatory mainnet liveness release over the existing
-`cyphes-final-testnet-v0.16.0.sqlite3` genesis ledger marker. That marker is
-preserved so final-testnet work, findings, work allocations, receipts, peer
-history, and proof roots continue forward without a database reset. Old receipts
-keep their original economics; model scoring continues forward-only on new
-mainnet receipts.
-
-v0.17.0 keeps the compatible `/cyphes/atp/0.15.1` labor wire and adds direct
-settlement rescue for straggler receipts. When a worker has submitted receipts
-that remain unverified, it advertises the exact receipt IDs to connected peers.
-Independent peers can immediately verify those exact receipts, return existing
-verification IDs, request the missing signed contribution, or prove that the
-work unit was already finalized by a superseding receipt. Live connected peers
-are no longer silenced by stale dial-failure cooldowns, and settlement-rescue
-capabilities are advertised explicitly so older nodes can coexist without being
-treated as recovery peers.
-
-The current cockpit keeps target-completion Cognition Proof epochs running
-automatically, reconciles stale pending receipts into an honest superseded
-lifecycle when the work unit already finalized, excludes those receipts from
-worker backpressure and verifier-pending counts, gates bounty candidates on
-concrete file/function/line, exploit path, impact, and reproduction evidence,
-applies proof-quality weighting, advertises model/runtime
-capability cards in new signed work, and keeps the Receipt Inspector cockpit for
-reviewing verified, pending, and penalized proof packets.
-
-Verified work remains receipt-derived instead of SQLite-trusted: completed work
-requires a signed contribution, a signed acceptance from an independent verifier,
-and a deterministic allocation that matches the receipt data. Self-verification
-can still test the local loop, but it cannot create verified work.
-
-Downloads:
-
-- [Download CYPHES v0.17.10 for Apple Silicon Macs](https://github.com/CYPHES-ATP/Node/releases/download/v0.17.10/CYPHES_0.17.10_aarch64.dmg)
-- [Download CYPHES v0.17.10 for Intel Macs](https://github.com/CYPHES-ATP/Node/releases/download/v0.17.10/CYPHES_0.17.10_x64.dmg)
-- [Download CYPHES v0.17.10 for Windows x64](https://github.com/CYPHES-ATP/Node/releases/download/v0.17.10/CYPHES_0.17.10_x64-setup.exe)
+- [Download CYPHES v0.17.10 for Apple Silicon Macs](https://github.com/whyagents/Node/releases/download/v0.17.10/CYPHES_0.17.10_aarch64.dmg)
+- [Download CYPHES v0.17.10 for Intel Macs](https://github.com/whyagents/Node/releases/download/v0.17.10/CYPHES_0.17.10_x64.dmg)
+- [Download CYPHES v0.17.10 for Windows x64](https://github.com/whyagents/Node/releases/download/v0.17.10/CYPHES_0.17.10_x64-setup.exe)
 
 Checksums and release notes: [`release/v0.17.10/`](release/v0.17.10/). Verify with
 `shasum -a 256 -c SHA256SUMS.txt` before installing.
@@ -258,7 +194,7 @@ low-evidence structured coverage earns the `0.20x` proof-quality tier. Strong
 model multipliers matter most when the output is structured, evidence-backed,
 and independently verified.
 
-Use **CYPHES** to join as a verifier by default. Select a local model and press
+Use **WHY. Node** to join as a verifier by default. Select a local model and press
 **Contribute** only when you want that node to start local audit work; press **Stop worker**
 to return to verifier-only participation. The separate protocol/admin console remains available from source at
 `campaign.html` for manual campaign creation, verification inspection, report
@@ -268,12 +204,12 @@ Self-hosted worker nodes should run on isolated hardware, a dedicated OS account
 or a VM until the hardened headless worker sandbox ships. See
 [Self-hosting security](docs/SELF_HOSTING_SECURITY.md).
 
-For 24/7 operation, CYPHES reads public GitHub source through
-`source.cyphes.com`, where GitHub App credentials live server-side. CYPHES also
+For 24/7 operation, WHY. Node reads public GitHub source through
+`source.cyphes.com`, where GitHub App credentials live server-side. The node also
 caches immutable pinned GitHub source reads locally. Serious node operators can
 still configure a local fallback token with `CYPHES_GITHUB_TOKEN`,
 `GITHUB_TOKEN`, `~/.cyphes/github.token`, or `githubToken` in
-`~/.cyphes/settings.json`, but CYPHES never ships a shared embedded GitHub
+`~/.cyphes/settings.json`, but the node never ships a shared embedded GitHub
 token.
 
 The receipt runtime completes one signed repository-audit transaction:
@@ -290,7 +226,7 @@ requester approval.
 
 The desktop app also includes the v0.5 audit labor network: protocols can
 create a pinned audit campaign with an audit brief, hashed reference
-attachments, and an optional custom `SKILL.md` overlay; CYPHES decomposes it
+attachments, and an optional custom `SKILL.md` overlay. The node decomposes it
 into professional audit passes; remote worker nodes can claim individual work
 units, run the local-model audit skill, and return signed contributions;
 verifiers accept or reject signed work; and the app exports a final report
@@ -352,7 +288,7 @@ Artifact Two independently returns:
 - Deterministic audit work units for scope mapping, repository inventory,
   dependency/config review, DeFi exploit-class review, finding validation, and
   final report sections.
-- Remote campaign broadcast over libp2p so discovered CYPHES nodes see
+- Remote campaign broadcast over libp2p so discovered peers see
   protocol campaigns without manually copying SQLite state.
 - Signed, first-claim-wins work-unit claims that prevent another worker from
   submitting against a claimed unit.
@@ -529,7 +465,7 @@ Artifact Two independently returns:
   signed contribution objects, or prove that another receipt already finalized
   the same work unit. Live connected peers remain eligible for recovery traffic
   even when an old dial-failure cooldown would block a fresh dial.
-- Main CYPHES UI is centered on the autonomous cockpit: tokens/sec, pending and
+- The WHY. Node UI is centered on the autonomous cockpit: tokens/sec, pending and
   verified work, progress, peers, target metadata, live protocol coverage, and
   receipt-backed event telemetry. Manual work-order controls are intentionally
   removed from the main node app.
@@ -546,7 +482,7 @@ Artifact Two independently returns:
   validation, and final report synthesis.
 - Autonomous Guardian Loop for 24/7 participation: verifier duty is on by
   default, while Auto Worker and Quest Seeder stay off until the operator
-  presses Contribute. Work mode persists across restart until Stop worker is pressed. CYPHES watches Guardian Index v2,
+  presses Contribute. Work mode persists across restart until Stop worker is pressed. The node watches Guardian Index v2,
   resolves GitHub commits, avoids duplicate target/commit campaigns within the
   current coverage epoch, starts the next epoch after a full target pass,
   auto-claims open remote work only while work mode is enabled, runs the
@@ -617,6 +553,8 @@ Artifact Two independently returns:
 
 ## Run The Desktop Node
 
+<img alt="WHY. Node verifier screen in read-only browser preview" src="docs/images/why-node-preview.jpg" width="760">
+
 Prerequisites:
 
 - Node.js 20.19+ or 22.12+
@@ -625,7 +563,7 @@ Prerequisites:
 - Tauri platform dependencies
 
 ```bash
-git clone https://github.com/CYPHES-ATP/Node.git
+git clone https://github.com/whyagents/Node.git
 cd Node
 npm install
 npm run tauri dev
@@ -649,14 +587,14 @@ Do not copy `identity.key` between people or machines.
 
 ## Default Internet Network
 
-At startup, CYPHES fetches
+At startup, the node fetches
 [`network/bootstrap.json`](network/bootstrap.json). Once its relay and
 rendezvous addresses are published, a desktop node automatically:
 
 1. connects to the CYPHES infrastructure identity;
 2. reserves a Circuit Relay v2 address;
 3. registers a signed peer record in the repository-audit namespace;
-4. discovers and dials other online CYPHES nodes.
+4. discovers and dials other online peers.
 
 No manual address exchange is required for that path. The current manifest
 points to the externally verified CYPHES-operated IPv4 developer endpoint at
@@ -715,7 +653,7 @@ cd relay
 ./deploy/deploy-fly.sh cyphes-atp-network sjc personal 4 relay.cyphes.com
 ```
 
-See [Join the CYPHES Network](docs/JOIN_NETWORK.md) and
+See [Join the receipt network](docs/JOIN_NETWORK.md) and
 [`relay/README.md`](relay/README.md).
 
 ## Reproduce The Proof

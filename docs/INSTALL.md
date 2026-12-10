@@ -2,30 +2,24 @@
 
 ## Download The Mainnet Build
 
-macOS users can download the current packaged v0.17.0 Mainnet DMGs from:
+Published v0.17.10 installers use the original CYPHES name. Build from source
+for the WHY. Node UI.
 
-- Apple Silicon: https://github.com/CYPHES-ATP/Node/releases/download/v0.17.0/CYPHES_0.17.0_aarch64.dmg
-- Intel: https://github.com/CYPHES-ATP/Node/releases/download/v0.17.0/CYPHES_0.17.0_x64.dmg
+- Apple Silicon: https://github.com/whyagents/Node/releases/download/v0.17.10/CYPHES_0.17.10_aarch64.dmg
+- Intel: https://github.com/whyagents/Node/releases/download/v0.17.10/CYPHES_0.17.10_x64.dmg
 
-- Windows x64: https://github.com/CYPHES-ATP/Node/releases/download/v0.17.0/CYPHES_0.17.0_x64-setup.exe
+- Windows x64: https://github.com/whyagents/Node/releases/download/v0.17.10/CYPHES_0.17.10_x64-setup.exe
 
 Drag the app to Applications. These builds are ad hoc signed but not
 Apple-notarized yet, so Control-click the app, select **Open**, then confirm
 **Open** the first time. The Windows setup build is unsigned. Linux binary
 distributions are not available yet.
 
-The current source tree is v0.17.0. It keeps the
-`cyphes-final-testnet-v0.16.0.sqlite3` database marker as the mainnet genesis
-ledger identifier, so final-testnet data is preserved and continues forward.
-v0.17.0 does not require a fresh database; it is a non-mandatory liveness
-release with direct settlement rescue for straggler receipts. Worker nodes with
-old submitted receipts advertise the exact receipt IDs to connected peers, and
-independent peers can verify those receipts, return known verification IDs,
-request the missing signed contribution, or identify a superseding finalized
-receipt for the same work unit. Live connected peers remain eligible for
-recovery traffic even when an old dial failure cooldown exists.
+Existing nodes keep using their identity, data directory, and mainnet genesis
+ledger. Build from source alongside the published installer by following the
+[desktop development instructions](#native-development).
 
-- **CYPHES** opens into the autonomous guardian cockpit as a verifier. Select
+- **WHY. Node** opens as a verifier. Select
   a local LM Studio or Ollama model and press Contribute to create non-duplicate work,
   auto-claim remote work, run bounded audit skill passes, and receive
   receipt-backed ATP Credits after verifier acceptance. Press Stop worker to return
@@ -43,7 +37,7 @@ See [Self-hosting security](SELF_HOSTING_SECURITY.md).
 
 ## GitHub Access For 24/7 Runs
 
-CYPHES reads public GitHub repositories to resolve pinned commits and gather
+WHY. Node reads public GitHub repositories to resolve pinned commits and gather
 read-only audit context. Unauthenticated GitHub requests are limited per public
 IP, so multi-node home QA can exhaust the quota quickly.
 
@@ -59,7 +53,7 @@ The app does not include a shared CYPHES GitHub token. A shared token in a DMG
 would be public the moment the app ships.
 
 v0.6.2 also caches immutable pinned GitHub tree and raw-file reads under
-`~/.cyphes/source-cache/github/`. For public-scale 24/7 operation, CYPHES nodes
+`~/.cyphes/source-cache/github/`. For public-scale 24/7 operation, WHY. Node instances
 read through the live Source Gateway at `source.cyphes.com`, where GitHub App
 credentials stay server-side.
 
@@ -70,7 +64,7 @@ export CYPHES_SOURCE_GATEWAY_URL=http://127.0.0.1:8080
 cargo run --manifest-path source-gateway/Cargo.toml
 ```
 
-When unset, CYPHES nodes try `https://source.cyphes.com` first, then the Fly
+When unset, WHY. Node instances try `https://source.cyphes.com` first, then the Fly
 seed fallback at `https://cyphes-source-gateway.fly.dev`, then direct GitHub
 reads if gateways are unavailable.
 

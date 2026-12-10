@@ -1,4 +1,4 @@
-# Join the CYPHES Network
+# Join the WHY. Node Network
 
 ## Current Network Model
 
@@ -25,7 +25,7 @@ The public bootstrap address is:
 ## Install
 
 ```bash
-git clone https://github.com/CYPHES-ATP/Node.git
+git clone https://github.com/whyagents/Node.git
 cd Node
 npm install
 npm run tauri dev

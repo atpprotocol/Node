@@ -2,6 +2,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { revealItemInDir } from "@tauri-apps/plugin-opener";
 import React, { FormEvent, useEffect, useMemo, useState } from "react";
 import ReactDOM from "react-dom/client";
+import { NodeBrand } from "@/components/layout/NodeBrand";
 import { isTauriRuntime, truncatePeerId } from "@/lib/utils";
 import type {
   AuditJob,
@@ -219,7 +220,7 @@ function CampaignConsole() {
 
   async function refresh() {
     if (!isTauriRuntime()) {
-      setNotice("Open campaign.html inside the native CYPHES/Tauri app to use the local node backend.");
+      setNotice("Open the campaign console in the native WHY. Node app to use the local backend.");
       return;
     }
     const [campaigns, jobs, peers, networkInfo, creditSummary, targets] = await Promise.all([
@@ -262,7 +263,7 @@ function CampaignConsole() {
     let disposed = false;
     async function boot() {
       if (!isTauriRuntime()) {
-        setNotice("Browser preview only. Campaign signing requires the native CYPHES app.");
+        setNotice("Browser preview only. Campaign signing requires the native WHY. Node app.");
         return;
       }
       const started = await invoke<StartNodeResponse>("start_node");
@@ -287,7 +288,7 @@ function CampaignConsole() {
     setCreating(true);
     try {
       if (!isTauriRuntime()) {
-        throw new Error("Campaign signing requires the native CYPHES app.");
+        throw new Error("Campaign signing requires the native WHY. Node app.");
       }
       const amount = Number(credits);
       if (!Number.isFinite(amount) || amount <= 0) {
@@ -383,9 +384,9 @@ function CampaignConsole() {
     <main className="campaign-console">
       <header className="campaign-hero">
         <div>
-          <span>CYPHES</span>
+          <NodeBrand />
           <h1>Campaign Console</h1>
-          <p>Protocol intake, network state, ATP proof trail, and developer envelopes.</p>
+          <p>Create scoped work orders, review verifier decisions, and export receipt-backed reports.</p>
         </div>
         <div className="campaign-stat-grid">
           <div>
@@ -413,7 +414,7 @@ function CampaignConsole() {
             <span>Admin</span>
             <div>
               <h2>Create Protocol Campaign</h2>
-              <p>Creates signed ATP work orders and broadcasts them to connected CYPHES nodes.</p>
+              <p>Creates signed ATP work orders and broadcasts them to connected peers.</p>
             </div>
           </div>
           <label htmlFor="admin-repository-url">Repository, file, or folder URL</label>
