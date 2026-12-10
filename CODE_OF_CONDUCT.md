@@ -2,7 +2,7 @@
 
 ## Our Standard
 
-CYPHES welcomes contributors who approach protocol design, security, and
+WHY. Node welcomes contributors who approach protocol design, security, and
 product work with rigor and respect.
 
 Positive behavior includes:
@@ -24,7 +24,7 @@ community channels, and public representation of the project.
 
 ## Enforcement
 
-Report conduct concerns privately to the CYPHES organization maintainers.
+Report conduct concerns privately to the WHY. Node maintainers.
 Maintainers may edit or remove contributions, lock discussions, or restrict
 participation when behavior is unsafe or persistently disruptive.
 

@@ -1,10 +1,10 @@
 {
-  "productName": "CYPHES",
+  "productName": "WHY Node",
   "identifier": "com.cyphes-atp.worker",
   "app": {
     "windows": [
       {
-        "title": "CYPHES",
+        "title": "WHY. Node",
         "url": "index.html",
         "width": 1240,
         "height": 860,

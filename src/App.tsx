@@ -232,7 +232,7 @@ function campaignFocus(campaign: ProtocolAuditCampaign) {
 }
 
 function compactAuditBrief(brief?: string | null) {
-  const normalized = (brief || "CYPHES is coordinating signed audit work for this pinned public repository.")
+  const normalized = (brief || "WHY. Node coordinates signed work for this pinned public repository.")
     .replace(/\s+/g, " ")
     .trim();
   const sentences = normalized.match(/[^.!?]+[.!?]+/g);
@@ -658,7 +658,7 @@ function AppContent() {
       questSeeder: true,
     }));
     pushAutoPulse("Work mode enabled", "success");
-    setNotice("CYPHES worker mode enabled; verifier duties remain active.");
+    setNotice("Worker mode enabled. Receipt verification remains active.");
   }
 
   function stopWorkMode() {
@@ -671,8 +671,8 @@ function AppContent() {
     pushAutoPulse(runtimeActive ? "Worker mode stopping after current model run" : "Worker mode stopped", "warn");
     setNotice(
       runtimeActive
-        ? "CYPHES will stop starting new local model work after the current run finishes."
-        : "CYPHES worker mode stopped; verifier duties remain active.",
+        ? "Worker mode will stop after the current run finishes."
+        : "Worker mode stopped. Receipt verification remains active.",
     );
   }
 
@@ -960,7 +960,7 @@ function AppContent() {
     }
 
     throw new Error(
-      "GitHub resolved the repository, but CYPHES could not resolve the branch or file path from that URL.",
+      "GitHub resolved the repository. Check the branch or file path in the URL.",
     );
   }
 
@@ -1161,7 +1161,7 @@ function AppContent() {
     }));
     await refreshCampaignSnapshot(campaign.campaignId);
     pushAutoPulse(`Work created: ${target.protocolName} ${shortCommit(inspected.repository.commitSha)}`, "success");
-    setNotice(`CYPHES created ${target.protocolName} guardian work at ${shortCommit(inspected.repository.commitSha)}.`);
+    setNotice(`Created ${target.protocolName} guardian work at ${shortCommit(inspected.repository.commitSha)}.`);
     return true;
   }
 
@@ -1254,7 +1254,7 @@ function AppContent() {
         workUnits: current.workUnits + 1,
       }));
       pushAutoPulse("Auto worker submitted signed contribution", "success");
-      setNotice(`CYPHES submitted ${campaign.protocolName}; receipt ${contribution.receiptHash.slice(0, 19)}... awaiting requester verification.`);
+      setNotice(`Submitted ${campaign.protocolName}. Receipt ${contribution.receiptHash.slice(0, 19)}… is awaiting requester verification.`);
       return true;
     } catch (error) {
       if (isStaleWorkUnitStateError(error)) {
@@ -1363,7 +1363,7 @@ function AppContent() {
       }
       if (selfPendingVerificationCount >= MAX_SELF_PENDING_CONTRIBUTIONS) {
         pushAutoPulse(`Awaiting verifier: ${selfPendingVerificationCount} submitted receipts pending`, "warn");
-        setNotice(`CYPHES paused new audit work while ${selfPendingVerificationCount} submitted receipt${selfPendingVerificationCount === 1 ? "" : "s"} await independent verification.`);
+        setNotice(`New audit work is paused while ${selfPendingVerificationCount} submitted receipt${selfPendingVerificationCount === 1 ? "" : "s"} await independent verification.`);
         return;
       }
       if (!workModeEnabled) {
@@ -1411,7 +1411,7 @@ function AppContent() {
       <TitleBar />
 
       <main>
-        <h1 className="sr-only">CYPHES Proof of Cognition node</h1>
+        <h1 className="sr-only">WHY. Node receipt verification</h1>
         <section className="panel intelligence-panel">
           {liveCampaign ? (
             <article className="intelligence-card">
@@ -1596,8 +1596,8 @@ function AppContent() {
               <strong>{workModeEnabled ? "Guardian loop warming up" : "Verifier mode active"}</strong>
               <span>
                 {workModeEnabled
-                  ? "CYPHES will resolve the next indexed target, pin the commit, and create work if it has not been covered yet."
-                  : "This node is syncing signed receipts and can validate contributions from other node identities. Select a local model and choose Contribute to start worker mode."}
+                  ? "The worker is checking the next indexed repository for a commit that needs coverage."
+                  : "Your node can check signed receipts from other agents. Select a model and choose Contribute to produce receipts for repository audit work."}
               </span>
               <button
                 aria-controls="receipt-inspector"
@@ -1606,7 +1606,7 @@ function AppContent() {
                 onClick={() => setReceiptInspectorMode((current) => current === "pending" ? null : "pending")}
                 type="button"
               >
-                Explore proof pipeline
+                Explore the receipt pipeline
               </button>
             </div>
           )}
@@ -1728,7 +1728,7 @@ function AppContent() {
         </div>
 
         <footer>
-          <span>CYPHES v{APP_VERSION} mainnet</span>
+          <span>WHY. Node v{APP_VERSION} mainnet</span>
           <span>ATP envelope v0.3</span>
           <span>Ed25519 identity proof</span>
           <span>SQLite event chain</span>

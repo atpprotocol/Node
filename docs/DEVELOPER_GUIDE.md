@@ -2,9 +2,9 @@
 
 ## Product Boundary
 
-The current product has one job: allow CYPHES nodes to coordinate bounded,
-public repository security work through signed ATP events, signed work-unit
-contributions, verifier receipts, and portable report/receipt bundles.
+The implemented WHY. Node profile coordinates public repository audit work
+through signed ATP events, signed contributions, verifier receipts, and
+portable report and receipt bundles.
 
 Do not add simulated peers, sample jobs, reputation counters, synthetic
 responses, global-network labels, or payment claims.
@@ -38,7 +38,7 @@ the returned projection, but it must not manufacture transaction state.
 
 The UI is intentionally split:
 
-- `src/App.tsx` owns the CYPHES cockpit: runtime selection, verifier-first
+- `src/App.tsx` owns the WHY. Node cockpit: runtime selection, verifier-first
   Guardian mode, tokens/sec telemetry, target context, pending/earned
   ATP labels, and live receipt events.
 - `src/campaign.tsx` owns `campaign.html`: protocol/admin campaign creation,
@@ -47,7 +47,7 @@ The UI is intentionally split:
 - `src/store/useCyphesStore.ts` holds the backend-confirmed view model only.
 - `src/hooks/useP2P.ts` wraps the Tauri command boundary.
 - `src/components/providers/P2PProvider.tsx` handles live network events.
-- `src/styles/globals.css` carries the CYPHES AMOLED design system.
+- `src/styles/globals.css` defines the WHY. Node palette and layout.
 
 Campaign creation performs a live lookup against GitHub's public repository API
 and resolves the default branch, file URL, or folder URL to an exact commit
@@ -111,23 +111,14 @@ database are restricted to the current user.
 
 ## Application Icon
 
-The original CYPHES helmet artwork is retained at:
-
-```text
-src-tauri/icons/source/cyphes.png
-```
-
-Because platform application icons require a square source, the artwork is
-centered without distortion on a square white canvas:
-
-```text
-src-tauri/icons/source/cyphes-square.png
-```
-
-Regenerate the desktop icon set with:
+The WHY. wordmark in `public/why-logo.png` is padded to a square for Tauri.
+It comes from the
+[FlashProver verification repository](https://github.com/whyagents/Flashprover-verification/blob/main/assets/why-logo.png).
+The README and browser preview use the same asset. Regenerate the desktop icon
+set from that source with:
 
 ```bash
-npm run tauri icon src-tauri/icons/source/cyphes-square.png -- -o src-tauri/icons
+npm run tauri -- icon public/why-logo.png --output src-tauri/icons
 ```
 
 The Tauri bundle consumes `icon.icns`, `icon.ico`, and the configured PNG

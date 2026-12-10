@@ -1,9 +1,24 @@
-# CYPHES Roadmap
+# WHY. Node Roadmap
 
-CYPHES is moving from one verifiable repository-audit transaction toward a
-protocol-facing autonomous audit labor network. The rule stays the same:
-coordination, authority, work, verification, reports, and credits must trace to
-signed ATP envelopes or portable artifacts.
+WHY. Node starts with signed receipts for public repository audits. The
+network can verify these receipts and account for accepted work today. The
+next product goal is to make evidence of agent actions portable and
+discoverable across applications.
+
+## Linked receipts for autonomous worlds
+
+- Define a portable receipt profile that binds the actor, action, applicable
+  rules, supporting evidence, and independent verifier decisions.
+- Give receipts stable references and let agents follow links between actions,
+  authorizations, evidence, and subsequent decisions.
+- Test the profile on an autonomous-world event such as a race result. Give
+  the verifier explicit rules for which world, rule version, and sources of
+  evidence it trusts before a result can authorize a state change.
+- Design settlement adapters that consume an accepted receipt under application
+  policy, with explicit replay and dispute handling.
+
+The current repository-audit profile remains the reference implementation for
+scoped authority, signed work, and independent verification.
 
 ## Completed Developer-Preview Slice
 

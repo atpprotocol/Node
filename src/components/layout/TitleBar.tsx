@@ -1,14 +1,17 @@
 import { type MouseEvent } from "react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { Minus, Square, X } from "lucide-react";
+import { NodeBrand } from "@/components/layout/NodeBrand";
 import { isTauriRuntime, truncatePeerId } from "@/lib/utils";
 import { useCyphesStore } from "@/store/useCyphesStore";
 
 export function TitleBar() {
   const nodeStatus = useCyphesStore((state) => state.nodeStatus);
   const peerId = useCyphesStore((state) => state.peerId);
+  const isNativeApp = isTauriRuntime();
+  const nodeStatusLabel = nodeStatus === "online" ? truncatePeerId(peerId, 6, 5) : nodeStatus;
   const usesNativeMacControls =
-    isTauriRuntime() && /Macintosh|Mac OS X/.test(window.navigator.userAgent);
+    isNativeApp && /Macintosh|Mac OS X/.test(window.navigator.userAgent);
 
   async function windowAction(action: "minimize" | "maximize" | "close") {
     if (!isTauriRuntime()) return;
@@ -30,19 +33,16 @@ export function TitleBar() {
       data-tauri-drag-region
       onMouseDown={startWindowDrag}
     >
-      <div className="brand" data-tauri-drag-region>
-        <img alt="" src="/cyphes-mark.svg" />
-        <span>CYPHES</span>
+      <div data-tauri-drag-region>
+        <NodeBrand />
       </div>
 
       <div className="titlebar-status" data-tauri-drag-region>
-        <span className={`status-light status-${nodeStatus}`} />
-        <span>{nodeStatus === "online" ? truncatePeerId(peerId, 6, 5) : nodeStatus}</span>
+        <span className={`status-light status-${isNativeApp ? nodeStatus : "preview"}`} />
+        <span>{isNativeApp ? nodeStatusLabel : "Browser preview"}</span>
       </div>
 
-      {usesNativeMacControls ? (
-        <div aria-hidden="true" className="window-controls-spacer" data-tauri-drag-region />
-      ) : (
+      {isNativeApp && !usesNativeMacControls ? (
         <div className="window-controls">
           <button aria-label="Minimize" onClick={() => void windowAction("minimize")} type="button">
             <Minus size={14} />
@@ -54,6 +54,8 @@ export function TitleBar() {
             <X size={14} />
           </button>
         </div>
+      ) : (
+        <div aria-hidden="true" className="window-controls-spacer" data-tauri-drag-region />
       )}
     </header>
   );

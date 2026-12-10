@@ -1,10 +1,10 @@
 {
-  "productName": "CYPHES Partner",
+  "productName": "WHY Node Partner",
   "identifier": "com.cyphes-atp.partner",
   "app": {
     "windows": [
       {
-        "title": "CYPHES Partner",
+        "title": "WHY. Node Campaign Console",
         "url": "campaign.html",
         "width": 1240,
         "height": 860,

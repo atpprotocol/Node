@@ -2,7 +2,7 @@ name: Release
 
 # Manual-only release build.
 #
-# CYPHES public releases are currently built, checksummed, and uploaded from a
+# WHY. Node public releases are currently built, checksummed, and uploaded from a
 # maintainer workstation so the published assets exactly match the audited
 # release folder. Keep this workflow manual to avoid tag-push builds replacing
 # locally verified binaries.
@@ -65,9 +65,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: ${{ inputs.tag }}
-          releaseName: "CYPHES ${{ inputs.tag }}"
+          releaseName: "WHY. Node ${{ inputs.tag }}"
           releaseBody: |
-            CYPHES ${{ inputs.tag }} manual release build.
+            WHY. Node ${{ inputs.tag }} manual release build.
 
             These builds are ad hoc signed but not Apple-notarized. On macOS, drag
             the app to Applications, then Control-click it and choose Open. The

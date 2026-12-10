@@ -1,7 +1,8 @@
-# CYPHES Cognition Proofs
+# AI Work Receipts
 
-Cognition Proofs are the signed work packets CYPHES uses to turn local model
-labor into verifier-settled ATP Credits.
+WHY. Node calls the signed work packet for the repository-audit profile a
+**Cognition Proof**. An independent peer can link its verification decision to
+the worker's receipt. A valid acceptance determines the ATP Credit allocation.
 
 Every new paid contribution carries a Cognition Proof packet. v0.17.0 keeps the
 `cyphes-final-testnet-v0.16.0` ledger marker as the mainnet genesis identifier
